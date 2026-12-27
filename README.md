@@ -1,5 +1,7 @@
 # Ekip Görev Panosu (Kanban)
 
+**Öğrenci:** Melih Kayaduvar — 439308
+
 Web Programlama (IST4017) dönem projesi — **Proje 2: Ekip Görev Panosu (Kanban)**.
 Kullanıcıların pano oluşturup ekip arkadaşlarını davet edebildiği, kartları sütunlar arasında taşıyıp yönetebildiği, yöneticinin ise tüm panoların sayısal özetini izleyip gerektiğinde müdahale edebildiği web uygulamasıdır.
 
