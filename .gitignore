@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db
+.env
+node_modules/
+dist/
+nginx/certs/
+*.pem
+rapor/
+Rapor_Ekip_Gorev_Panosu.pdf
