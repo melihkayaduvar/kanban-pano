@@ -24,23 +24,21 @@ def tohum_verisi_ekle() -> None:
                 olusturma_zamani=simdi,
             )
 
-        yonetici = kullanici("yonetici", "yonetici123", "yonetici")
-        ayse = kullanici("ayse", "ayse12345")
+        admin = kullanici("admin", "admin1234", "yonetici")
+        melih = kullanici("melih", "melih1234")
+        ahmet = kullanici("ahmet", "ahmet1234")
         mehmet = kullanici("mehmet", "mehmet123")
-        zeynep = kullanici("zeynep", "zeynep123")
-        can = kullanici("can", "can123456")
-        db.add_all([yonetici, ayse, mehmet, zeynep, can])
+        db.add_all([admin, melih, ahmet, mehmet])
         db.flush()
 
         pano1 = PanoDB(
-            ad="Web Programlama Dönem Projesi",
-            sahip_id=ayse.id,
+            ad="Kampüs Mobil Uygulama",
+            sahip_id=melih.id,
             olusturma_zamani=simdi,
         )
         pano1.uyeler = [
-            PanoUyeDB(kullanici_id=ayse.id),
-            PanoUyeDB(kullanici_id=mehmet.id),
-            PanoUyeDB(kullanici_id=can.id),
+            PanoUyeDB(kullanici_id=melih.id),
+            PanoUyeDB(kullanici_id=ahmet.id),
         ]
         p1_yapilacak = SutunDB(ad="Yapılacak", sira=0)
         p1_yapiliyor = SutunDB(ad="Yapılıyor", sira=1)
@@ -49,75 +47,75 @@ def tohum_verisi_ekle() -> None:
 
         p1_yapilacak.kartlar = [
             KartDB(
-                baslik="Docker Compose dağıtımını doğrula",
-                aciklama="nginx reverse proxy ve kalıcı SQLite hacmi kontrolü",
+                baslik="Bildirim izinleri testi",
+                aciklama="Android ve iOS bildirim kanalları ile sessiz saat kontrolü",
                 sira=0,
-                atanan_id=can.id,
-                son_tarih="2026-12-22",
-                olusturan_id=ayse.id,
+                atanan_id=ahmet.id,
+                son_tarih="2027-01-08",
+                olusturan_id=melih.id,
             ),
             KartDB(
-                baslik="README kurulum adımlarını güncelle",
-                aciklama="Sıfırdan kurulum ve tohum hesapları kontrol edilecek",
+                baslik="Kampüs harita görünümü",
+                aciklama="Fakülte binaları, duraklar ve ring hatları için etkileşimli harita",
                 sira=1,
-                atanan_id=ayse.id,
-                son_tarih="2026-12-10",
-                olusturan_id=mehmet.id,
+                atanan_id=None,
+                son_tarih="2027-01-15",
+                olusturan_id=ahmet.id,
             ),
             KartDB(
-                baslik="Hızlı arama süzgeci değerlendirmesi",
-                aciklama="Atanan kişiye göre filtreleme testi",
+                baslik="SQLite önbellek katmanı",
+                aciklama="Çevrimdışı erişim için yerel ders ve yemekhane verisi saklama",
                 sira=2,
-                atanan_id=None,
-                son_tarih="2026-12-28",
-                olusturan_id=ayse.id,
+                atanan_id=ahmet.id,
+                son_tarih="2026-12-24",
+                olusturan_id=melih.id,
             ),
         ]
         p1_yapiliyor.kartlar = [
             KartDB(
-                baslik="Kart taşıma iyimser güncelleme",
-                aciklama="PATCH /kartlar/{id}/tasi hata verirse önceki duruma dönüş",
+                baslik="Yemekhane menü API'si",
+                aciklama="Günlük öğle ve akşam menülerini çeken uç nokta ve hata yönetimi",
                 sira=0,
-                atanan_id=ayse.id,
-                son_tarih="2026-12-18",
-                olusturan_id=ayse.id,
+                atanan_id=melih.id,
+                son_tarih="2026-12-20",
+                olusturan_id=melih.id,
             ),
             KartDB(
-                baslik="Pytest yetki testlerini genişlet",
-                aciklama="401, 403, 404, 409 ve çapraz pano 422 senaryoları",
+                baslik="Ders programı ekranı",
+                aciklama="Haftalık tablo görünümü ve derslik değişikliği vurgusu",
                 sira=1,
-                atanan_id=mehmet.id,
-                son_tarih="2026-12-12",
-                olusturan_id=mehmet.id,
+                atanan_id=ahmet.id,
+                son_tarih="2027-01-05",
+                olusturan_id=melih.id,
             ),
         ]
         p1_bitti.kartlar = [
             KartDB(
-                baslik="ORM modelleri ve kademeli silme",
-                aciklama="Pano -> Sütun -> Kart ilişkileri ve UniqueConstraint",
+                baslik="Oturum yenileme akışı",
+                aciklama="Süresi dolan erişim belirteçlerinin otomatik yenilenmesi",
                 sira=0,
-                atanan_id=mehmet.id,
-                son_tarih="2026-12-05",
-                olusturan_id=ayse.id,
+                atanan_id=melih.id,
+                son_tarih="2026-12-12",
+                olusturan_id=melih.id,
             ),
             KartDB(
-                baslik="JWT giriş ve kayıt akışı",
-                aciklama="bcrypt özetleme, PyJWT ve OAuth2 password akışı",
+                baslik="Ekran taslakları",
+                aciklama="Giriş, ana akış ve profil ekranlarının arayüz prototipleri",
                 sira=1,
-                atanan_id=can.id,
-                son_tarih="2026-12-08",
-                olusturan_id=ayse.id,
+                atanan_id=ahmet.id,
+                son_tarih="2026-12-06",
+                olusturan_id=melih.id,
             ),
         ]
 
         pano2 = PanoDB(
-            ad="Bölüm Seminer Hazırlığı",
-            sahip_id=mehmet.id,
+            ad="Algoritma Yarışması Organizasyonu",
+            sahip_id=ahmet.id,
             olusturma_zamani=simdi,
         )
         pano2.uyeler = [
-            PanoUyeDB(kullanici_id=mehmet.id),
-            PanoUyeDB(kullanici_id=ayse.id),
+            PanoUyeDB(kullanici_id=ahmet.id),
+            PanoUyeDB(kullanici_id=melih.id),
         ]
         p2_yapilacak = SutunDB(ad="Yapılacak", sira=0)
         p2_yapiliyor = SutunDB(ad="Yapılıyor", sira=1)
@@ -126,59 +124,70 @@ def tohum_verisi_ekle() -> None:
 
         p2_yapilacak.kartlar = [
             KartDB(
-                baslik="Sunum slaytlarını hazırla",
-                aciklama="Mimari şema ve API uç noktaları bölümü",
+                baslik="Ödül ve sertifika baskısı",
+                aciklama="Dereceye giren takımlar için katılım belgeleri ve plaket siparişi",
                 sira=0,
-                atanan_id=ayse.id,
-                son_tarih="2026-12-25",
-                olusturan_id=mehmet.id,
+                atanan_id=melih.id,
+                son_tarih="2027-01-18",
+                olusturan_id=ahmet.id,
             ),
         ]
         p2_yapiliyor.kartlar = [
             KartDB(
-                baslik="Salon rezervasyonu onayı",
-                aciklama="Dekanlık ile saat teyidi",
+                baslik="Yarışma soru seti incelemesi",
+                aciklama="Zorluk dengesi, sınır değer testleri ve zaman kısıtı doğrulaması",
                 sira=0,
-                atanan_id=mehmet.id,
-                son_tarih="2026-12-16",
-                olusturan_id=mehmet.id,
+                atanan_id=ahmet.id,
+                son_tarih="2026-12-26",
+                olusturan_id=ahmet.id,
             ),
         ]
         p2_bitti.kartlar = [
             KartDB(
-                baslik="Konuşmacı listesini belirle",
-                aciklama="3 mezun yazılım geliştirici onaylandı",
+                baslik="Başvuru formu ve takım kayıtları",
+                aciklama="Üçer kişilik takım kuralları ve duyuru metni yayınlandı",
                 sira=0,
-                atanan_id=ayse.id,
-                son_tarih="2026-12-01",
-                olusturan_id=mehmet.id,
+                atanan_id=melih.id,
+                son_tarih="2026-12-14",
+                olusturan_id=ahmet.id,
             ),
         ]
 
         pano3 = PanoDB(
-            ad="Zeynep Kişisel Çalışma Panosu",
-            sahip_id=zeynep.id,
+            ad="Mehmet Tez Çalışması",
+            sahip_id=mehmet.id,
             olusturma_zamani=simdi,
         )
-        pano3.uyeler = [PanoUyeDB(kullanici_id=zeynep.id)]
+        pano3.uyeler = [PanoUyeDB(kullanici_id=mehmet.id)]
         p3_yapilacak = SutunDB(ad="Yapılacak", sira=0)
         p3_yapiliyor = SutunDB(ad="Yapılıyor", sira=1)
         p3_bitti = SutunDB(ad="Bitti", sira=2)
         pano3.sutunlar = [p3_yapilacak, p3_yapiliyor, p3_bitti]
+
         p3_yapilacak.kartlar = [
             KartDB(
-                baslik="Veritabanı final tekrarı",
-                aciklama="Normalizasyon ve indeksleme notları",
+                baslik="Deney bulguları ve grafikler",
+                aciklama="Karşılaştırmalı doğruluk tabloları ve gecikme ölçümlerinin çizimi",
                 sira=0,
-                atanan_id=zeynep.id,
-                son_tarih="2026-12-29",
-                olusturan_id=zeynep.id,
+                atanan_id=mehmet.id,
+                son_tarih="2027-01-22",
+                olusturan_id=mehmet.id,
+            ),
+        ]
+        p3_yapiliyor.kartlar = [
+            KartDB(
+                baslik="Literatür taraması bölümü",
+                aciklama="Son beş yıldaki dağıtık önbellekleme makalelerinin özetlenmesi",
+                sira=0,
+                atanan_id=mehmet.id,
+                son_tarih="2026-12-23",
+                olusturan_id=mehmet.id,
             ),
         ]
 
         db.add_all([pano1, pano2, pano3])
         db.commit()
-        print("5 kullanıcı, 3 pano ve 11 örnek kart eklendi.")
+        print("4 kullanıcı, 3 pano ve 12 örnek kart eklendi.")
     finally:
         db.close()
 

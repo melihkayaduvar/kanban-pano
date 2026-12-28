@@ -54,15 +54,14 @@ Uygulama varsayılan olarak `http://localhost:5173` adresinde açılır.
 
 ## Deneme Hesapları (Tohum Verisi)
 
-`python -m app.tohum` komutu aşağıdaki 5 hesabı, 3 panoyu ve 11 örnek kartı ekler:
+`python -m app.tohum` komutu aşağıdaki 4 hesabı, 3 panoyu ve 12 örnek kartı ekler:
 
 | Rol | Kullanıcı Adı | Şifre | Not |
 |---|---|---|---|
-| Yönetici | `yonetici` | `yonetici123` | Yalnız `/yonetim` özet listesini görür, pano silebilir |
-| Kullanıcı (Sahip) | `ayse` | `ayse12345` | "Web Programlama Dönem Projesi" panosunun sahibi, "Bölüm Seminer Hazırlığı" üyesi |
-| Kullanıcı (Üye/Sahip) | `mehmet` | `mehmet123` | "Bölüm Seminer Hazırlığı" panosunun sahibi, "Web Programlama Dönem Projesi" üyesi |
-| Kullanıcı (Üye) | `can` | `can123456` | "Web Programlama Dönem Projesi" panosunun üyesi |
-| Kullanıcı (Yabancı) | `zeynep` | `zeynep123` | Kendi özel panosu var; Ayşe'nin panosuna erişemez (403) |
+| Yönetici | `admin` | `admin1234` | Yalnız `/yonetim` özet listesini görür, pano silebilir |
+| Kullanıcı (Sahip) | `melih` | `melih1234` | "Kampüs Mobil Uygulama" panosunun sahibi, "Algoritma Yarışması Organizasyonu" üyesi |
+| Kullanıcı (Sahip/Üye) | `ahmet` | `ahmet1234` | "Algoritma Yarışması Organizasyonu" panosunun sahibi, "Kampüs Mobil Uygulama" üyesi |
+| Kullanıcı (Yabancı) | `mehmet` | `mehmet123` | "Mehmet Tez Çalışması" özel panosunun sahibi; diğer panolara erişemez (403) |
 
 ## Testler ve Derleme Doğrulaması
 
