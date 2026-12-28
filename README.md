@@ -54,7 +54,7 @@ Uygulama varsayılan olarak `http://localhost:5173` adresinde açılır.
 
 ## Deneme Hesapları (Tohum Verisi)
 
-`python -m app.tohum` komutu aşağıdaki 4 hesabı, 3 panoyu, 12 örnek kartı ve 8 yorumu ekler:
+`python -m app.tohum` komutu aşağıdaki 4 hesabı, 4 panoyu (Ders Çalışma şablonlu pano dahil), 16 örnek kartı ve 9 yorumu ekler:
 
 | Rol | Kullanıcı Adı | Şifre | Not |
 |---|---|---|---|
@@ -124,6 +124,10 @@ Ayrıca `.github/workflows/ci.yml` dosyası her `push` ve `pull_request` işlemi
 - **E2 — HTML5 Sürükle-Bırak (ek kütüphanesiz):** Pano sayfasında herhangi bir kartı fareyle tutup başka bir sütunun üzerine bırakın; ok düğmeleriyle (`← ↑ ↓ →`) aynı iyimser güncelleme akışını kullanır.
 - **E4 — `docker compose` ile Dağıtım:** Yukarıdaki komutlarla `sunucu` + `nginx` arkasında derlenmiş `istemci` + kalıcı `veri` hacmi (`/uygulama/veri/kanban.db`) tek komutla çalışır; ayrıca GitHub Actions CI iş akışı dahildir.
 - **E5 — Veritabanı Düzeyi Bileşik Kısıt:** `pano_uyeleri` tablosunda `UniqueConstraint("pano_id", "kullanici_id")` tanımlıdır (`sunucu/app/orm_modeller.py`); eşzamanlı isteklerde oluşan `IntegrityError` yakalanıp `409` döndürülür.
+- **Ek Özellikler:**
+  - **Pano Şablonları:** Yeni pano oluştururken `Varsayılan`, `Yazılım Sprint` veya `Ders Çalışma` sütun şablonları seçilebilir.
+  - **Kart Yorumları:** Pano üyeleri kartlara yorum ekleyip okuyabilir; yorumlar yalnız yazar veya pano sahibi tarafından silinebilir (`cascade` ile kart silinince temizlenir).
+  - **Panolarım Görünümü ve Silme Onayları:** Panolar `Tümü / Sahibi Olduklarım / Üyesi Olduklarım` filtresiyle iki ayrı bölümde listelenir; tüm silme ve üye çıkarma işlemlerinde onay penceresi gösterilir.
 
 ## Bilinen Eksikler / Planlanan Güncellemeler
 

@@ -185,7 +185,63 @@ def tohum_verisi_ekle() -> None:
             ),
         ]
 
-        db.add_all([pano1, pano2, pano3])
+        pano4 = PanoDB(
+            ad="Final Sınavı Çalışma Planı",
+            sahip_id=melih.id,
+            olusturma_zamani=simdi,
+        )
+        pano4.uyeler = [
+            PanoUyeDB(kullanici_id=melih.id),
+            PanoUyeDB(kullanici_id=ahmet.id),
+        ]
+        p4_konular = SutunDB(ad="Konular", sira=0)
+        p4_calisiliyor = SutunDB(ad="Çalışılıyor", sira=1)
+        p4_tekrar = SutunDB(ad="Tekrar", sira=2)
+        p4_hazir = SutunDB(ad="Hazır", sira=3)
+        pano4.sutunlar = [p4_konular, p4_calisiliyor, p4_tekrar, p4_hazir]
+
+        p4_konular.kartlar = [
+            KartDB(
+                baslik="Docker Compose ve Nginx yapılandırması",
+                aciklama="Çok aşamalı build, reverse proxy ve kalıcı hacim notları",
+                sira=0,
+                atanan_id=melih.id,
+                son_tarih="2027-01-12",
+                olusturan_id=melih.id,
+            ),
+        ]
+        p4_calisiliyor.kartlar = [
+            KartDB(
+                baslik="SQLAlchemy 2 ilişkileri ve transaction",
+                aciklama="BEGIN IMMEDIATE, cascade silme ve UniqueConstraint soruları",
+                sira=0,
+                atanan_id=ahmet.id,
+                son_tarih="2027-01-06",
+                olusturan_id=melih.id,
+            ),
+        ]
+        p4_tekrar.kartlar = [
+            KartDB(
+                baslik="JWT, bcrypt ve OAuth2 akışı",
+                aciklama="401 ve 403 ayrımı ile hız sınırlama örnekleri",
+                sira=0,
+                atanan_id=melih.id,
+                son_tarih="2027-01-09",
+                olusturan_id=melih.id,
+            ),
+        ]
+        p4_hazir.kartlar = [
+            KartDB(
+                baslik="React Context ve useReducer",
+                aciklama="İyimser güncelleme ve geri alma (rollback) akışı",
+                sira=0,
+                atanan_id=melih.id,
+                son_tarih="2026-12-27",
+                olusturan_id=ahmet.id,
+            ),
+        ]
+
+        db.add_all([pano1, pano2, pano3, pano4])
         db.flush()
 
         db.add_all([
@@ -237,9 +293,15 @@ def tohum_verisi_ekle() -> None:
                 icerik="2024 ve 2025 konferans bildirilerini tabloya ekledim.",
                 olusturma_zamani=simdi,
             ),
+            YorumDB(
+                kart_id=p4_calisiliyor.kartlar[0].id,
+                yazar_id=melih.id,
+                icerik="Çıkmış quiz sorularındaki transaction örneklerini de ekleyelim.",
+                olusturma_zamani=simdi,
+            ),
         ])
         db.commit()
-        print("4 kullanıcı, 3 pano, 12 örnek kart ve 8 yorum eklendi.")
+        print("4 kullanıcı, 4 pano, 16 örnek kart ve 9 yorum eklendi.")
     finally:
         db.close()
 

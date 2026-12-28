@@ -8,11 +8,44 @@ import { useVeri } from '../hooks/useVeri.ts';
 import { Yukleniyor } from '../bilesenler/Yukleniyor.tsx';
 import { HataMesaji } from '../bilesenler/HataMesaji.tsx';
 
+type PanoFiltresi = 'tumu' | 'sahip' | 'uye';
+
+function PanoKartListesi({
+  panolar,
+  sahipMi,
+  bosMesaj,
+}: {
+  panolar: Pano[];
+  sahipMi: boolean;
+  bosMesaj: string;
+}) {
+  if (panolar.length === 0) {
+    return <p className="bos-bilgi">{bosMesaj}</p>;
+  }
+  return (
+    <div className="pano-listesi">
+      {panolar.map((pano) => (
+        <div key={pano.id} className="pano-karti">
+          <h3>
+            <Link to={`/panolar/${pano.id}`}>{pano.ad}</Link>
+          </h3>
+          <p className="kart-meta">{sahipMi ? 'Sahibi sizsiniz' : 'Üye'}</p>
+          <div className="pano-karti-baglantilar">
+            <Link to={`/panolar/${pano.id}`}>Panoyu Aç</Link>
+            <Link to={`/panolar/${pano.id}/ayarlar`}>Ayarlar</Link>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function PanolarimSayfasi() {
   const { token, kullanici } = useOturum();
   const [yenileSayaci, setYenileSayaci] = useState(0);
   const [yeniAd, setYeniAd] = useState('');
   const [sablon, setSablon] = useState<PanoSablonu>('varsayilan');
+  const [filtre, setFiltre] = useState<PanoFiltresi>('tumu');
   const [formHata, setFormHata] = useState<string | null>(null);
   const [olusturuluyor, setOlusturuluyor] = useState(false);
 
@@ -74,30 +107,83 @@ export function PanolarimSayfasi() {
 
       {durum.tur === 'yukleniyor' && <Yukleniyor />}
       {durum.tur === 'hata' && <HataMesaji mesaj={durum.mesaj} />}
-      {durum.tur === 'basarili' && (
-        durum.veri.length === 0 ? (
-          <p className="bos-bilgi">
-            Henüz üyesi olduğunuz bir pano yok. Yukarıdan yeni bir pano oluşturabilirsiniz.
-          </p>
-        ) : (
-          <div className="pano-listesi">
-            {durum.veri.map((pano) => (
-              <div key={pano.id} className="pano-karti">
-                <h3>
-                  <Link to={`/panolar/${pano.id}`}>{pano.ad}</Link>
-                </h3>
-                <p className="kart-meta">
-                  {kullanici?.id === pano.sahipId ? 'Sahibi sizsiniz' : 'Üye'}
-                </p>
-                <div className="pano-karti-baglantilar">
-                  <Link to={`/panolar/${pano.id}`}>Panoyu Aç</Link>
-                  <Link to={`/panolar/${pano.id}/ayarlar`}>Ayarlar</Link>
-                </div>
+      {durum.tur === 'basarili' &&
+        (() => {
+          const sahipPanolar = durum.veri.filter(
+            (p) => p.sahipId === kullanici?.id,
+          );
+          const uyePanolar = durum.veri.filter(
+            (p) => p.sahipId !== kullanici?.id,
+          );
+
+          if (durum.veri.length === 0) {
+            return (
+              <p className="bos-bilgi">
+                Henüz üyesi olduğunuz bir pano yok. Yukarıdan yeni bir pano oluşturabilirsiniz.
+              </p>
+            );
+          }
+
+          return (
+            <>
+              <div className="pano-filtre-bar">
+                <button
+                  type="button"
+                  className={filtre === 'tumu' ? 'pano-filtre-aktif' : 'ikincil-dugme'}
+                  onClick={() => setFiltre('tumu')}
+                >
+                  Tümü ({durum.veri.length})
+                </button>
+                <button
+                  type="button"
+                  className={filtre === 'sahip' ? 'pano-filtre-aktif' : 'ikincil-dugme'}
+                  onClick={() => setFiltre('sahip')}
+                >
+                  Sahibi Olduklarım ({sahipPanolar.length})
+                </button>
+                <button
+                  type="button"
+                  className={filtre === 'uye' ? 'pano-filtre-aktif' : 'ikincil-dugme'}
+                  onClick={() => setFiltre('uye')}
+                >
+                  Üyesi Olduklarım ({uyePanolar.length})
+                </button>
               </div>
-            ))}
-          </div>
-        )
-      )}
+
+              <div
+                className={
+                  filtre === 'tumu' ? 'pano-gruplari iki-bolum' : 'pano-gruplari'
+                }
+              >
+                {(filtre === 'tumu' || filtre === 'sahip') && (
+                  <div className="pano-grup">
+                    <h3 className="pano-grup-baslik">
+                      Sahibi Olduğum Panolar ({sahipPanolar.length})
+                    </h3>
+                    <PanoKartListesi
+                      panolar={sahipPanolar}
+                      sahipMi={true}
+                      bosMesaj="Henüz kendi oluşturduğunuz bir pano yok."
+                    />
+                  </div>
+                )}
+
+                {(filtre === 'tumu' || filtre === 'uye') && (
+                  <div className="pano-grup">
+                    <h3 className="pano-grup-baslik">
+                      Üyesi Olduğum Panolar ({uyePanolar.length})
+                    </h3>
+                    <PanoKartListesi
+                      panolar={uyePanolar}
+                      sahipMi={false}
+                      bosMesaj="Başka kullanıcıların davet ettiği bir pano yok."
+                    />
+                  </div>
+                )}
+              </div>
+            </>
+          );
+        })()}
     </section>
   );
 }

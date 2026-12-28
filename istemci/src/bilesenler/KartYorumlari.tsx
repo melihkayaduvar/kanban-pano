@@ -56,6 +56,9 @@ export function KartYorumlari({ kartId, panoSahipId }: KartYorumlariProps) {
 
   async function silTikla(yorumId: number) {
     if (!token) return;
+    if (!window.confirm('Bu yorum silinsin mi?')) {
+      return;
+    }
     setHata(null);
     try {
       await yorumSil(kartId, yorumId, token);

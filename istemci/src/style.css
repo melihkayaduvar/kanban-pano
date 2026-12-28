@@ -537,3 +537,45 @@ textarea {
   padding: 0.35rem 0.6rem;
   font-size: 0.82rem;
 }
+
+.pano-filtre-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.pano-filtre-aktif {
+  background-color: var(--renk-vurgu);
+  color: var(--renk-beyaz);
+  border: 1px solid var(--renk-vurgu);
+}
+
+.pano-gruplari {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .pano-gruplari.iki-bolum {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.pano-grup {
+  background-color: var(--renk-sutun);
+  border: 1px solid var(--renk-kenarlik);
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+
+.pano-grup-baslik {
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--renk-kenarlik);
+  font-size: 1rem;
+  color: var(--renk-metin);
+}

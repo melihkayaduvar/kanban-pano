@@ -37,7 +37,10 @@ export function UyeListesi({
     }
   }
 
-  async function cikarTikla(kullaniciId: number) {
+  async function cikarTikla(kullaniciId: number, uyeAdi: string) {
+    if (!window.confirm(`"${uyeAdi}" üyesi panodan çıkarılsın mı?`)) {
+      return;
+    }
     setHata(null);
     try {
       await onCikar(kullaniciId);
@@ -60,7 +63,7 @@ export function UyeListesi({
               <button
                 type="button"
                 className="sil-dugme"
-                onClick={() => cikarTikla(uye.kullaniciId)}
+                onClick={() => cikarTikla(uye.kullaniciId, uye.kullaniciAdi)}
               >
                 Çıkar
               </button>

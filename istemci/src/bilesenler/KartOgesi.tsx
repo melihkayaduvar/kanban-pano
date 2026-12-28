@@ -124,7 +124,11 @@ export function KartOgesi({
         <button
           type="button"
           className="sil-dugme"
-          onClick={() => kartSil(kart.id)}
+          onClick={() => {
+            if (window.confirm(`"${kart.baslik}" kartı silinsin mi?`)) {
+              kartSil(kart.id);
+            }
+          }}
         >
           Sil
         </button>
