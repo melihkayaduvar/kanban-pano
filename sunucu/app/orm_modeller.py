@@ -76,3 +76,21 @@ class KartDB(Base):
     olusturan_id: Mapped[int] = mapped_column(ForeignKey("kullanicilar.id"))
 
     sutun: Mapped["SutunDB"] = relationship(back_populates="kartlar")
+    yorumlar: Mapped[list["YorumDB"]] = relationship(
+        back_populates="kart",
+        cascade="all, delete-orphan",
+        order_by="YorumDB.id",
+    )
+
+
+class YorumDB(Base):
+    __tablename__ = "kart_yorumlari"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    kart_id: Mapped[int] = mapped_column(ForeignKey("kartlar.id"))
+    yazar_id: Mapped[int] = mapped_column(ForeignKey("kullanicilar.id"))
+    icerik: Mapped[str]
+    olusturma_zamani: Mapped[str]
+
+    kart: Mapped["KartDB"] = relationship(back_populates="yorumlar")
+    yazar: Mapped["KullaniciDB"] = relationship()

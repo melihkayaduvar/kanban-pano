@@ -4,6 +4,7 @@ import type {
   KartGuncelleGirdisi,
   KartOlusturGirdisi,
   KartTasiGirdisi,
+  Yorum,
 } from '../tipler.ts';
 import { apiDelete, apiGet, apiPatch, apiPost } from './istemci.ts';
 
@@ -40,4 +41,32 @@ export function banaAtananlariGetir(
   signal?: AbortSignal,
 ): Promise<BanaAtananKart[]> {
   return apiGet<BanaAtananKart[]>('/kartlar/bana-atananlar', { token, signal });
+}
+
+export function yorumlariGetir(
+  kartId: number,
+  token: string,
+  signal?: AbortSignal,
+): Promise<Yorum[]> {
+  return apiGet<Yorum[]>(`/kartlar/${kartId}/yorumlar`, { token, signal });
+}
+
+export function yorumEkle(
+  kartId: number,
+  icerik: string,
+  token: string,
+): Promise<Yorum> {
+  return apiPost<{ icerik: string }, Yorum>(
+    `/kartlar/${kartId}/yorumlar`,
+    { icerik },
+    { token },
+  );
+}
+
+export function yorumSil(
+  kartId: number,
+  yorumId: number,
+  token: string,
+): Promise<void> {
+  return apiDelete(`/kartlar/${kartId}/yorumlar/${yorumId}`, { token });
 }

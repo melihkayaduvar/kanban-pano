@@ -54,7 +54,7 @@ Uygulama varsayılan olarak `http://localhost:5173` adresinde açılır.
 
 ## Deneme Hesapları (Tohum Verisi)
 
-`python -m app.tohum` komutu aşağıdaki 4 hesabı, 3 panoyu ve 12 örnek kartı ekler:
+`python -m app.tohum` komutu aşağıdaki 4 hesabı, 3 panoyu, 12 örnek kartı ve 8 yorumu ekler:
 
 | Rol | Kullanıcı Adı | Şifre | Not |
 |---|---|---|---|
@@ -85,7 +85,7 @@ npm run build
 | `POST` | `/auth/kayit` | Herkes | Yeni kullanıcı kaydı (`201`, çift ad `409`) |
 | `POST` | `/auth/token` | Herkes | OAuth2 form girişi, JWT döner (hız sınırlı) |
 | `GET` | `/panolar` | Kullanıcı | Üyesi olduğu panolar |
-| `POST` | `/panolar` | Kullanıcı | Yeni pano + 3 varsayılan sütun (`201`) |
+| `POST` | `/panolar` | Kullanıcı | Yeni pano + şablon sütunları (`varsayilan` / `yazilim` / `ders`, `201`) |
 | `GET` | `/panolar/{pano_id}` | Üye | Pano, üyeler, sütunlar ve kartlar (`403`/`404`) |
 | `DELETE` | `/panolar/{pano_id}` | Sahip / Yönetici | Kademeli silme (`204`) |
 | `POST` | `/panolar/{pano_id}/uyeler` | Sahip | Kullanıcı adıyla üye ekle (`404`/`409`) |
@@ -96,6 +96,8 @@ npm run build
 | `PATCH` / `DELETE` | `/kartlar/{kart_id}` | Üye | Kart düzenle / sil |
 | `PATCH` | `/kartlar/{kart_id}/tasi` | Üye | Kartı aynı veya başka sütuna taşı (tek transaction, başka pano `422`) |
 | `GET` | `/kartlar/bana-atananlar` | Kullanıcı | Tüm panolarda kendine atanmış kartlar (son tarihe göre) |
+| `GET` / `POST` | `/kartlar/{kart_id}/yorumlar` | Üye | Kart yorumlarını listele / yeni yorum ekle (`201`) |
+| `DELETE` | `/kartlar/{kart_id}/yorumlar/{yorum_id}` | Yazar / Sahip | Yorum sil (`204`, başkası `403`) |
 | `GET` | `/yonetim/panolar` | Yönetici | Sayfalı pano özet listesi + `X-Toplam-Kayit` başlığı |
 
 ## Docker Compose ile Dağıtım (E4)

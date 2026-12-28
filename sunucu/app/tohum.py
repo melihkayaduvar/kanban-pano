@@ -3,7 +3,7 @@ from datetime import datetime
 from sqlalchemy import select
 
 from app.guvenlik import sifre_ozetle
-from app.orm_modeller import KartDB, KullaniciDB, PanoDB, PanoUyeDB, SutunDB
+from app.orm_modeller import KartDB, KullaniciDB, PanoDB, PanoUyeDB, SutunDB, YorumDB
 from app.veritabani import Base, SessionLocal, engine
 
 
@@ -186,8 +186,60 @@ def tohum_verisi_ekle() -> None:
         ]
 
         db.add_all([pano1, pano2, pano3])
+        db.flush()
+
+        db.add_all([
+            YorumDB(
+                kart_id=p1_yapilacak.kartlar[0].id,
+                yazar_id=melih.id,
+                icerik="Android 13+ üzerinde bildirim izni diyalogu ilk açılışta istenmeli.",
+                olusturma_zamani=simdi,
+            ),
+            YorumDB(
+                kart_id=p1_yapilacak.kartlar[2].id,
+                yazar_id=ahmet.id,
+                icerik="Çevrimdışı modda son 7 günün yemek listesini önbellekte tutalım.",
+                olusturma_zamani=simdi,
+            ),
+            YorumDB(
+                kart_id=p1_yapiliyor.kartlar[0].id,
+                yazar_id=ahmet.id,
+                icerik="JSON yanıt formatını kontrol ettim, tarih alanı ISO biçiminde geliyor.",
+                olusturma_zamani=simdi,
+            ),
+            YorumDB(
+                kart_id=p1_yapiliyor.kartlar[0].id,
+                yazar_id=melih.id,
+                icerik="Teşekkürler, hata durumunu da ekleyip teste çekiyorum.",
+                olusturma_zamani=simdi,
+            ),
+            YorumDB(
+                kart_id=p1_yapiliyor.kartlar[1].id,
+                yazar_id=melih.id,
+                icerik="Derslik değişen saatleri hafif kenarlıkla belirginleştirelim.",
+                olusturma_zamani=simdi,
+            ),
+            YorumDB(
+                kart_id=p2_yapiliyor.kartlar[0].id,
+                yazar_id=melih.id,
+                icerik="3. sorunun zaman sınırını 2 saniyeye çıkarmak daha dengeli olur.",
+                olusturma_zamani=simdi,
+            ),
+            YorumDB(
+                kart_id=p2_yapiliyor.kartlar[0].id,
+                yazar_id=ahmet.id,
+                icerik="Katılıyorum, test girdilerini de buna göre güncelledim.",
+                olusturma_zamani=simdi,
+            ),
+            YorumDB(
+                kart_id=p3_yapiliyor.kartlar[0].id,
+                yazar_id=mehmet.id,
+                icerik="2024 ve 2025 konferans bildirilerini tabloya ekledim.",
+                olusturma_zamani=simdi,
+            ),
+        ])
         db.commit()
-        print("4 kullanıcı, 3 pano ve 12 örnek kart eklendi.")
+        print("4 kullanıcı, 3 pano, 12 örnek kart ve 8 yorum eklendi.")
     finally:
         db.close()
 

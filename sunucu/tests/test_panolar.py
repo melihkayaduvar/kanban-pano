@@ -92,3 +92,28 @@ def test_sutun_ekleme_ve_siralama(client, basliklar, ayse_panosu):
     detay = client.get(f"/panolar/{pano_id}", headers=basliklar("ayse")).json()
     assert [s["ad"] for s in detay["sutunlar"]] == ["Test", "Yapılacak", "Yapılıyor", "Bitti"]
     assert [s["sira"] for s in detay["sutunlar"]] == [0, 1, 2, 3]
+
+
+def test_pano_yazilim_sablonu_dort_sutunla_olusur(client, basliklar):
+    cevap = client.post(
+        "/panolar",
+        json={"ad": "Sprint", "sablon": "yazilim"},
+        headers=basliklar("ayse"),
+    )
+    assert cevap.status_code == 201
+    detay = client.get(f"/panolar/{cevap.json()['id']}", headers=basliklar("ayse")).json()
+    assert [s["ad"] for s in detay["sutunlar"]] == [
+        "Backlog",
+        "Geliştirme",
+        "Test",
+        "Tamamlandı",
+    ]
+
+
+def test_gecersiz_pano_sablonu_422(client, basliklar):
+    cevap = client.post(
+        "/panolar",
+        json={"ad": "Hatalı", "sablon": "bilinmeyen"},
+        headers=basliklar("ayse"),
+    )
+    assert cevap.status_code == 422

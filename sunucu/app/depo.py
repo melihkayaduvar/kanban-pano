@@ -18,10 +18,16 @@ from app.modeller import (
     SutunGuncelle,
     SutunOlustur,
     Uye,
+    Yorum,
+    YorumOlustur,
 )
-from app.orm_modeller import KartDB, KullaniciDB, PanoDB, PanoUyeDB, SutunDB
+from app.orm_modeller import KartDB, KullaniciDB, PanoDB, PanoUyeDB, SutunDB, YorumDB
 
-VARSAYILAN_SUTUNLAR = ("Yapılacak", "Yapılıyor", "Bitti")
+PANO_SABLONLARI: dict[str, tuple[str, ...]] = {
+    "varsayilan": ("Yapılacak", "Yapılıyor", "Bitti"),
+    "yazilim": ("Backlog", "Geliştirme", "Test", "Tamamlandı"),
+    "ders": ("Konular", "Çalışılıyor", "Tekrar", "Hazır"),
+}
 
 
 def _yeniden_numarala(liste: list) -> None:
@@ -42,6 +48,9 @@ class Depo:
     def kart_db_getir(self, kart_id: int) -> KartDB | None:
         return self.db.get(KartDB, kart_id)
 
+    def yorum_db_getir(self, yorum_id: int) -> YorumDB | None:
+        return self.db.get(YorumDB, yorum_id)
+
     def pano_listele(self, kullanici_id: int) -> list[Pano]:
         stmt = (
             select(PanoDB)
@@ -59,7 +68,7 @@ class Depo:
             olusturma_zamani=datetime.now().isoformat(),
         )
         pano_db.uyeler.append(PanoUyeDB(kullanici_id=sahip_id))
-        for i, ad in enumerate(VARSAYILAN_SUTUNLAR):
+        for i, ad in enumerate(PANO_SABLONLARI[veri.sablon]):
             pano_db.sutunlar.append(SutunDB(ad=ad, sira=i))
         self.db.add(pano_db)
         self.db.commit()
@@ -229,3 +238,39 @@ class Depo:
             )
             for p in self.db.execute(stmt).scalars()
         ]
+
+    def yorum_listele(self, kart_db: KartDB) -> list[Yorum]:
+        return [
+            Yorum(
+                id=y.id,
+                kart_id=y.kart_id,
+                yazar_id=y.yazar_id,
+                yazar_adi=y.yazar.kullanici_adi,
+                icerik=y.icerik,
+                olusturma_zamani=y.olusturma_zamani,
+            )
+            for y in kart_db.yorumlar
+        ]
+
+    def yorum_ekle(self, kart_db: KartDB, veri: YorumOlustur, yazar_id: int) -> Yorum:
+        yorum_db = YorumDB(
+            kart_id=kart_db.id,
+            yazar_id=yazar_id,
+            icerik=veri.icerik,
+            olusturma_zamani=datetime.now().isoformat(),
+        )
+        self.db.add(yorum_db)
+        self.db.commit()
+        self.db.refresh(yorum_db)
+        return Yorum(
+            id=yorum_db.id,
+            kart_id=yorum_db.kart_id,
+            yazar_id=yorum_db.yazar_id,
+            yazar_adi=yorum_db.yazar.kullanici_adi,
+            icerik=yorum_db.icerik,
+            olusturma_zamani=yorum_db.olusturma_zamani,
+        )
+
+    def yorum_sil(self, yorum_db: YorumDB) -> None:
+        self.db.delete(yorum_db)
+        self.db.commit()

@@ -114,3 +114,39 @@ def test_bana_atananlar_son_tarihe_gore(client, basliklar, kullanicilar, ayse_pa
     assert cevap.status_code == 200
     assert [k["baslik"] for k in cevap.json()] == ["Erken", "Geç", "Tarihsiz"]
     assert cevap.json()[0]["panoAdi"] == "Proje"
+
+
+def test_kart_yorum_ekle_listele_ve_silme_yetkisi(client, basliklar, ayse_panosu):
+    sutun_id = ayse_panosu["sutunlar"][0]["id"]
+    kart = _kart_ekle(client, basliklar, sutun_id, "Yorumlu kart")
+
+    y1 = client.post(
+        f"/kartlar/{kart['id']}/yorumlar",
+        json={"icerik": "İlk not"},
+        headers=basliklar("mehmet"),
+    )
+    assert y1.status_code == 201
+    assert y1.json()["yazarAdi"] == "mehmet"
+
+    y2 = client.post(
+        f"/kartlar/{kart['id']}/yorumlar",
+        json={"icerik": "Sahip notu"},
+        headers=basliklar("ayse"),
+    )
+    assert y2.status_code == 201
+
+    assert client.get(f"/kartlar/{kart['id']}/yorumlar", headers=basliklar("zeynep")).status_code == 403
+
+    liste = client.get(f"/kartlar/{kart['id']}/yorumlar", headers=basliklar("ayse"))
+    assert liste.status_code == 200
+    assert [y["icerik"] for y in liste.json()] == ["İlk not", "Sahip notu"]
+
+    # Üye, başkasının yorumunu silemez (403); sahip silebilir (204).
+    assert client.delete(
+        f"/kartlar/{kart['id']}/yorumlar/{y2.json()['id']}",
+        headers=basliklar("mehmet"),
+    ).status_code == 403
+    assert client.delete(
+        f"/kartlar/{kart['id']}/yorumlar/{y1.json()['id']}",
+        headers=basliklar("ayse"),
+    ).status_code == 204

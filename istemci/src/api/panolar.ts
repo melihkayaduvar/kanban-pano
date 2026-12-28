@@ -1,12 +1,20 @@
-import type { Pano, PanoDetay, PanoOzet, Sutun, Uye } from '../tipler.ts';
+import type { Pano, PanoDetay, PanoOzet, PanoSablonu, Sutun, Uye } from '../tipler.ts';
 import { apiDelete, apiGet, apiGetBaslikli, apiPatch, apiPost } from './istemci.ts';
 
 export function panolariGetir(token: string, signal?: AbortSignal): Promise<Pano[]> {
   return apiGet<Pano[]>('/panolar', { token, signal });
 }
 
-export function panoOlustur(ad: string, token: string): Promise<Pano> {
-  return apiPost<{ ad: string }, Pano>('/panolar', { ad }, { token });
+export function panoOlustur(
+  ad: string,
+  token: string,
+  sablon: PanoSablonu = 'varsayilan',
+): Promise<Pano> {
+  return apiPost<{ ad: string; sablon: PanoSablonu }, Pano>(
+    '/panolar',
+    { ad, sablon },
+    { token },
+  );
 }
 
 export function panoDetayGetir(

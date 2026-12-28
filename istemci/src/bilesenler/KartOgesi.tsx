@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { gecikmisMi, type Kart, type Sutun } from '../tipler.ts';
 import { usePano } from '../hooks/usePano.ts';
 import { KartFormu } from './KartFormu.tsx';
+import { KartYorumlari } from './KartYorumlari.tsx';
 
 interface KartOgesiProps {
   kart: Kart;
@@ -18,6 +19,7 @@ export function KartOgesi({
 }: KartOgesiProps) {
   const { pano, kartGuncelle, kartSil, kartiTasi } = usePano();
   const [duzenleniyor, setDuzenleniyor] = useState(false);
+  const [yorumlarAcik, setYorumlarAcik] = useState(false);
 
   const atanan = pano.uyeler.find((u) => u.kullaniciId === kart.atananId);
   const gecikmis = gecikmisMi(kart.sonTarih);
@@ -114,12 +116,22 @@ export function KartOgesi({
         </button>
         <button
           type="button"
+          className="ikincil-dugme"
+          onClick={() => setYorumlarAcik((acik) => !acik)}
+        >
+          {yorumlarAcik ? 'Yorumları Gizle' : 'Yorumlar'}
+        </button>
+        <button
+          type="button"
           className="sil-dugme"
           onClick={() => kartSil(kart.id)}
         >
           Sil
         </button>
       </div>
+      {yorumlarAcik && (
+        <KartYorumlari kartId={kart.id} panoSahipId={pano.sahipId} />
+      )}
     </article>
   );
 }

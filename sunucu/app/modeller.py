@@ -28,8 +28,12 @@ class Token(BaseModel):
     token_type: str = "bearer"
 
 
+PanoSablonu = Literal["varsayilan", "yazilim", "ders"]
+
+
 class PanoOlustur(KamelModel):
     ad: str = Field(min_length=1, max_length=100)
+    sablon: PanoSablonu = "varsayilan"
 
 
 class Pano(PanoOlustur):
@@ -112,3 +116,16 @@ class PanoOzet(KamelModel):
     uye_sayisi: int
     sutun_sayisi: int
     kart_sayisi: int
+
+
+class YorumOlustur(KamelModel):
+    icerik: str = Field(min_length=1, max_length=1000)
+
+
+class Yorum(KamelModel):
+    id: int
+    kart_id: int
+    yazar_id: int
+    yazar_adi: str
+    icerik: str
+    olusturma_zamani: str

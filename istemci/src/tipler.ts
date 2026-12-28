@@ -1,4 +1,5 @@
 export type Rol = 'kullanici' | 'yonetici';
+export type PanoSablonu = 'varsayilan' | 'yazilim' | 'ders';
 
 export interface Kullanici {
   id: number;
@@ -75,6 +76,15 @@ export interface KartGuncelleGirdisi {
 export interface KartTasiGirdisi {
   hedefSutunId: number;
   yeniSira: number;
+}
+
+export interface Yorum {
+  id: number;
+  kartId: number;
+  yazarId: number;
+  yazarAdi: string;
+  icerik: string;
+  olusturmaZamani: string;
 }
 
 export function bugununTarihi(): string {

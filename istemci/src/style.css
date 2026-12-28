@@ -469,3 +469,71 @@ textarea {
   text-align: center;
   color: var(--renk-ikincil);
 }
+
+.yorum-alani {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--renk-kenarlik);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.yorum-liste {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.yorum-ogesi {
+  background-color: var(--renk-sutun);
+  border: 1px solid var(--renk-kenarlik);
+  border-radius: 0.3rem;
+  padding: 0.45rem 0.55rem;
+  font-size: 0.85rem;
+}
+
+.yorum-ust {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--renk-ikincil);
+  font-size: 0.78rem;
+  margin-bottom: 0.2rem;
+}
+
+.yorum-ust strong {
+  color: var(--renk-metin);
+}
+
+.yorum-sil {
+  margin-left: auto;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.75rem;
+}
+
+.yorum-metin {
+  margin: 0;
+  color: var(--renk-metin);
+  white-space: pre-wrap;
+}
+
+.yorum-form {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.yorum-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.35rem 0.45rem;
+  font-size: 0.85rem;
+}
+
+.yorum-form button {
+  padding: 0.35rem 0.6rem;
+  font-size: 0.82rem;
+}

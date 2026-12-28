@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router';
-import type { Pano } from '../tipler.ts';
+import type { Pano, PanoSablonu } from '../tipler.ts';
 import { hataMesajiCoz } from '../api/istemci.ts';
 import { panolariGetir, panoOlustur } from '../api/panolar.ts';
 import { useOturum } from '../hooks/useOturum.ts';
@@ -12,6 +12,7 @@ export function PanolarimSayfasi() {
   const { token, kullanici } = useOturum();
   const [yenileSayaci, setYenileSayaci] = useState(0);
   const [yeniAd, setYeniAd] = useState('');
+  const [sablon, setSablon] = useState<PanoSablonu>('varsayilan');
   const [formHata, setFormHata] = useState<string | null>(null);
   const [olusturuluyor, setOlusturuluyor] = useState(false);
 
@@ -27,8 +28,9 @@ export function PanolarimSayfasi() {
     setFormHata(null);
     setOlusturuluyor(true);
     try {
-      await panoOlustur(temiz, token);
+      await panoOlustur(temiz, token, sablon);
       setYeniAd('');
+      setSablon('varsayilan');
       setYenileSayaci((s) => s + 1);
     } catch (e) {
       setFormHata(hataMesajiCoz(e, 'Pano oluşturulamadı.'));
@@ -52,6 +54,17 @@ export function PanolarimSayfasi() {
             maxLength={100}
             required
           />
+        </label>
+        <label>
+          Şablon
+          <select
+            value={sablon}
+            onChange={(e) => setSablon(e.target.value as PanoSablonu)}
+          >
+            <option value="varsayilan">Varsayılan (Yapılacak / Yapılıyor / Bitti)</option>
+            <option value="yazilim">Yazılım Sprint (Backlog / Geliştirme / Test / Tamamlandı)</option>
+            <option value="ders">Ders Çalışma (Konular / Çalışılıyor / Tekrar / Hazır)</option>
+          </select>
         </label>
         <button type="submit" disabled={olusturuluyor}>
           Pano Oluştur

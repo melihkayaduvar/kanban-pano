@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 
 from app.bagimliliklar import erisim_dogrula, get_current_user, get_depo
 from app.depo import Depo
-from app.modeller import BanaAtananKart, Kart, KartGuncelle, KartTasi
+from app.modeller import BanaAtananKart, Kart, KartGuncelle, KartTasi, Yorum, YorumOlustur
 from app.orm_modeller import KartDB, KullaniciDB
 
 router = APIRouter(prefix="/kartlar", tags=["kartlar"])
@@ -55,3 +55,40 @@ def kart_tasi(
 ) -> Kart:
     kart = _kart_erisimi(kart_id, kullanici, depo)
     return depo.kart_tasi(kart, veri.hedef_sutun_id, veri.yeni_sira)
+
+
+@router.get("/{kart_id}/yorumlar", response_model=list[Yorum])
+def yorum_liste(
+    kart_id: int,
+    kullanici: KullaniciDB = Depends(get_current_user),
+    depo: Depo = Depends(get_depo),
+) -> list[Yorum]:
+    kart = _kart_erisimi(kart_id, kullanici, depo)
+    return depo.yorum_listele(kart)
+
+
+@router.post("/{kart_id}/yorumlar", response_model=Yorum, status_code=201)
+def yorum_ekle(
+    kart_id: int,
+    veri: YorumOlustur,
+    kullanici: KullaniciDB = Depends(get_current_user),
+    depo: Depo = Depends(get_depo),
+) -> Yorum:
+    kart = _kart_erisimi(kart_id, kullanici, depo)
+    return depo.yorum_ekle(kart, veri, yazar_id=kullanici.id)
+
+
+@router.delete("/{kart_id}/yorumlar/{yorum_id}", status_code=204)
+def yorum_sil(
+    kart_id: int,
+    yorum_id: int,
+    kullanici: KullaniciDB = Depends(get_current_user),
+    depo: Depo = Depends(get_depo),
+) -> None:
+    kart = _kart_erisimi(kart_id, kullanici, depo)
+    yorum = depo.yorum_db_getir(yorum_id)
+    if yorum is None or yorum.kart_id != kart.id:
+        raise HTTPException(status_code=404, detail="Yorum bulunamadı")
+    if yorum.yazar_id != kullanici.id and kart.sutun.pano.sahip_id != kullanici.id:
+        raise HTTPException(status_code=403, detail="Bu yorumu silme yetkiniz yok")
+    depo.yorum_sil(yorum)
